@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Как жить с Такеши</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FAF8F5;
+            color: #1C1917;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script>
+        /**
+         * Fallback handler for missing local photos.
+         * Defined in <head> so inline onerror handlers always find it immediately.
+         */
+        window.handlePhotoFallback = function (imgEl, filename) {
+            try {
+                if (!imgEl) return;
+                imgEl.style.display = 'none';
+                const fallbackBox = imgEl.nextElementSibling;
+                if (fallbackBox) {
+                    fallbackBox.classList.remove('hidden');
+                    fallbackBox.classList.add('flex');
+                }
+            } catch (err) {
+                console.error('Error handling photo fallback for ' + filename, err);
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen flex flex-col text-[17px] sm:text-base leading-relaxed">
+
+    <!-- Compact Mobile-First Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90 px-3 sm:px-4 py-3">
+        <div class="max-w-4xl mx-auto flex items-center gap-3">
+            <div class="w-12 h-12 sm:w-11 sm:h-11 rounded-2xl bg-amber-100 border border-amber-300/80 flex items-center justify-center shrink-0 shadow-sm p-1">
+                <!-- Cute White Japanese Spitz / American Eskimo SVG Icon -->
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <!-- Left & Right Ears -->
+                    <path d="M16 28L12 10C11.7 8.4 13.4 7.3 14.8 8.2L26 15.5Z" fill="#FFFFFF" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M18 24L16 14L23 18.5Z" fill="#FECDD3"/>
+                    <path d="M48 28L52 10C52.3 8.4 50.6 7.3 49.2 8.2L38 15.5Z" fill="#FFFFFF" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M46 24L48 14L41 18.5Z" fill="#FECDD3"/>
+                    <!-- Fluffy Spitz Head & Cheeks -->
+                    <path d="M32 14C23 14 16 19 14 27C10.5 30 9.5 34.5 11.5 37.5C9.5 41 11.5 45.5 16 47.5C18.5 52.5 24.5 55 32 55C39.5 55 45.5 52.5 48 47.5C52.5 45.5 54.5 41 52.5 37.5C54.5 34.5 53.5 30 50 27C48 19 41 14 32 14Z" fill="#FFFFFF" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Eyes -->
+                    <circle cx="24" cy="33" r="3" fill="#1C1917"/>
+                    <circle cx="25" cy="32" r="1" fill="#FFFFFF"/>
+                    <circle cx="40" cy="33" r="3" fill="#1C1917"/>
+                    <circle cx="41" cy="32" r="1" fill="#FFFFFF"/>
+                    <!-- Nose -->
+                    <path d="M29 38.5C29 37 35 37 35 38.5C35 40.2 33.2 42 32 42C30.8 42 29 40.2 29 38.5Z" fill="#1C1917"/>
+                    <!-- Smile -->
+                    <path d="M32 42V44.5M32 44.5C30.5 46.5 27.5 46.5 26.5 44.5M32 44.5C33.5 46.5 36.5 46.5 37.5 44.5" stroke="#1C1917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Subtle Rosy Cheeks -->
+                    <ellipse cx="19" cy="39" rx="3" ry="1.8" fill="#FECDD3" fill-opacity="0.7"/>
+                    <ellipse cx="45" cy="39" rx="3" ry="1.8" fill="#FECDD3" fill-opacity="0.7"/>
+                </svg>
+            </div>
+            <div class="truncate">
+                <div class="font-extrabold text-stone-900 text-lg sm:text-xl leading-tight truncate">Как жить с Такеши</div>
+                <div class="text-sm text-stone-500 font-medium">Инструкция по дому и уходу · Greenlane</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 pb-24">
+
+        <!-- Hero Card: Photo + Door Rule + Visual Day Timeline -->
+        <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-stone-200/90 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+                <!-- Takeshi Photo (Square/Portrait Friendly) -->
+                <div class="w-full sm:w-56 md:w-64 aspect-square rounded-2xl overflow-hidden border border-amber-200 bg-amber-50 shrink-0 relative">
+                    <img src="images/главное фото Такеши.jpg"
+                         alt="Такеши"
+                         onerror="handlePhotoFallback(this, 'images/главное фото Такеши.jpg')"
+                         class="w-full h-full object-cover object-center">
+                    <div class="hidden w-full h-full flex-col items-center justify-center text-center p-3 text-amber-900">
+                        <i data-lucide="camera" class="w-8 h-8 mb-1.5 opacity-70"></i>
+                        <span class="text-xs font-bold leading-tight">images/главное фото Такеши.jpg</span>
+                    </div>
+                </div>
+                <div class="text-center sm:text-left space-y-1.5">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">
+                        Привет, это Такеши-сан
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-600 font-medium leading-relaxed">
+                        Всё важное под рукой: прогулки, питание, правила дома и экстренные контакты ветеринаров.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Collapsible Visual Timeline -->
+            <div class="bg-[#F4F8FC] rounded-2xl border border-sky-200/90 overflow-hidden">
+                <button type="button" onclick="toggleTimeline()" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-sky-100/60 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-extrabold uppercase tracking-wide text-sky-950 truncate">День Такеши · Схема</div>
+                            <div class="text-xs sm:text-sm text-sky-800 font-semibold truncate">07:00 старт → дом → день → 19:00 вечер → ночь</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0 text-sm font-extrabold text-sky-800 bg-white px-3 py-2 rounded-xl border border-sky-200">
+                        <span id="timeline-toggle-label">Скрыть</span>
+                        <i data-lucide="chevron-down" id="timeline-chevron" class="w-4 h-4 transition-transform duration-200" style="transform: rotate(180deg);"></i>
+                    </div>
+                </button>
+
+                <div id="timeline-panel" class="px-4 pb-4 pt-3 border-t border-sky-200/70">
+                    <div class="space-y-4 border-l-2 border-sky-300 ml-2.5 pl-4 pt-1">
+                        <div class="relative">
+                            <span class="absolute -left-[23px] top-1 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow"></span>
+                            <div class="text-sm font-extrabold text-amber-900">07:00 – 07:15 (в жару чуть раньше, макс. 07:30)</div>
+                            <div class="text-base text-stone-800">Снек <strong>mussels</strong> → закрыть дом → прогулка <strong>30–40 мин</strong>.</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[23px] top-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white shadow"></span>
+                            <div class="text-sm font-extrabold text-emerald-900">После прогулки</div>
+                            <div class="text-base text-stone-800">В дождь помыть лапы из шланга → приоткрыть балкон → завтрак (<strong>Lamb Mix</strong> + морковь).</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[23px] top-1 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"></span>
+                            <div class="text-sm font-extrabold text-sky-900">День</div>
+                            <div class="text-base text-stone-800">Вода всегда → 4–6 кубиков Dental + снеки раз в 2–3 ч → вычёсывание 3–5 мин. В жару сам уходит на камни в сад.</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[23px] top-1 w-3.5 h-3.5 rounded-full bg-violet-600 border-2 border-white shadow"></span>
+                            <div class="text-sm font-extrabold text-violet-900">19:00 – 20:00</div>
+                            <div class="text-base text-stone-800">Взять сумку безопасности из гаража → прогулка 30–40 мин → ужин (<strong>Venison Eggs</strong> + морковь).</div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[23px] top-1 w-3.5 h-3.5 rounded-full bg-stone-700 border-2 border-white shadow"></span>
+                            <div class="text-sm font-extrabold text-stone-800">Ночь</div>
+                            <div class="text-base text-stone-800">Балконная дверь чуть приоткрыта.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Navigation Tabs (5 Tabs including bright red EMERGENCY) -->
+        <nav class="sticky top-[68px] sm:top-[65px] z-20 bg-[#FAF8F5]/95 backdrop-blur-md py-1.5 -mx-3 px-3 sm:mx-0 sm:px-0">
+            <div class="bg-white p-1.5 rounded-2xl border border-stone-200 shadow-sm grid grid-cols-5 gap-1.5">
+                <button type="button" onclick="switchTab('walks')" id="tab-btn-walks" class="min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-700 text-white flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors">
+                    <i data-lucide="footprints" class="w-5 h-5 shrink-0"></i>
+                    <span class="truncate">Прогулки</span>
+                </button>
+                <button type="button" onclick="switchTab('how')" id="tab-btn-how" class="min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-stone-100 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors">
+                    <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+                    <span class="truncate">Как гулять</span>
+                </button>
+                <button type="button" onclick="switchTab('food')" id="tab-btn-food" class="min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-stone-100 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors">
+                    <i data-lucide="utensils" class="w-5 h-5 shrink-0"></i>
+                    <span class="truncate">Питание</span>
+                </button>
+                <button type="button" onclick="switchTab('home')" id="tab-btn-home" class="min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-stone-100 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5 shrink-0"></i>
+                    <span class="truncate">Дом</span>
+                </button>
+                <button type="button" onclick="switchTab('emergency')" id="tab-btn-emergency" class="min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 hover:bg-red-700 text-white flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                    <span class="truncate">SOS</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- TAB 1: WALKS -->
+        <section id="section-walks" class="space-y-4">
+            <article class="bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden">
+                <div class="px-4 py-4 sm:px-6 bg-[#92400E] text-white flex items-center gap-3">
+                    <i data-lucide="footprints" class="w-6 h-6 shrink-0"></i>
+                    <h2 class="text-lg sm:text-xl font-extrabold">Расписание и ритуал прогулок</h2>
+                </div>
+                <div class="p-4 sm:p-6 space-y-4 text-base text-stone-700 leading-relaxed">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div class="text-xs font-extrabold uppercase text-amber-900">Утренняя прогулка</div>
+                            <div class="font-extrabold text-stone-900 text-base mt-1">07:00 – 07:15 (макс. 07:30)</div>
+                            <div class="text-sm text-stone-700 mt-1">В сильную жару можно выходить чуть раньше 07:00. Достаточно 30–40 минут. Иногда с утра ленивый и любит понежиться — лучше будить поглаживаниями и прибаутками (хотя с другими людьми может спокойно сразу согласиться).</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-violet-50 border border-violet-200">
+                            <div class="text-xs font-extrabold uppercase text-violet-900">Вечерняя прогулка</div>
+                            <div class="font-extrabold text-stone-900 text-base mt-1">19:00 – 20:00 (по погоде)</div>
+                            <div class="text-sm text-stone-700 mt-1">30–40 минут по ближайшим улицам. Берите сумку безопасности из гаража. Вечером (обычно около 18:30–19:00) Такеши сам приходит и даёт понять, что пора гулять — у него отличное внутреннее чувство ритма.</div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wide text-amber-900 flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-700 shrink-0"></i>
+                            <span>Магические слова на старт</span>
+                        </div>
+                        <p class="text-sm text-stone-800">
+                            Чтобы позвать Такеши утром, скажите <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-200 text-amber-950 font-extrabold">«Вкусные штучки»</span> или <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-200 text-emerald-950 font-extrabold">«Гулять»</span>. Особенно хорошо он реагирует на маленькие снеки — сушёные <strong>mussels (мидии)</strong> из белой вазочки.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 space-y-2">
+                        <div class="font-extrabold text-stone-900 flex items-center gap-2">
+                            <i data-lucide="cloud-rain" class="w-4 h-4 text-sky-700"></i>
+                            <span>Если идёт дождь</span>
+                        </div>
+                        <ul class="space-y-1.5 text-sm">
+                            <li>• Такеши может сесть и упереться — уговорите лакомством; если совсем никак, вернитесь домой и приоткройте балконную дверь.</li>
+                            <li>• <strong>Зонтики и специальные плащи от дождя</strong> лежат в гараже — смело берите и используйте.</li>
+                            <li>• Если был сильный дождь — по возвращении помойте лапы и пузо из <strong>шланга на заднем дворе</strong> (мыться не любит, но нужно). Затем вытрите полотенцем из гаража — это он обожает как игру.</li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openMapModal()" class="w-full min-h-[56px] px-4 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base flex items-center justify-center gap-2.5 shadow-sm transition-colors">
+                        <i data-lucide="map" class="w-6 h-6"></i>
+                        <span>Открыть схему района (где лучше гулять)</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-4 sm:p-6 space-y-3">
+                <h3 class="text-base sm:text-lg font-extrabold text-stone-900 flex items-center gap-2">
+                    <i data-lucide="shield" class="w-5 h-5 text-amber-700"></i>
+                    <span>Сумка безопасности (в гараже)</span>
+                </h3>
+                <p class="text-sm text-stone-700 leading-relaxed">
+                    В гараже лежит специальная сумка: внутри <strong>самодельный спрей от собак</strong> и <strong>мощный фонарик</strong> (на самый крайний случай). Днём обычно спокойно, но на вечернюю прогулку лучше брать её с собой.
+                </p>
+                <div class="w-full max-w-md rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+                    <img src="images/сумка безопасности в гараже.jpg"
+                         alt="Сумка безопасности в гараже"
+                         onerror="handlePhotoFallback(this, 'images/сумка безопасности в гараже.jpg')"
+                         class="w-full aspect-[4/3] object-cover">
+                    <div class="hidden aspect-[4/3] flex-col items-center justify-center text-center p-4 text-stone-500">
+                        <i data-lucide="camera" class="w-7 h-7 mb-1.5 opacity-60"></i>
+                        <span class="text-xs font-bold">images/сумка безопасности в гараже.jpg</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TAB 2: HOW TO WALK -->
+        <section id="section-how" class="hidden space-y-4">
+            <article class="bg-white rounded-3xl border border-emerald-200/90 shadow-sm overflow-hidden">
+                <div class="px-4 py-4 sm:px-6 bg-[#065F46] text-white flex items-center gap-3">
+                    <i data-lucide="shield-alert" class="w-6 h-6 shrink-0"></i>
+                    <h2 class="text-lg sm:text-xl font-extrabold">Характер и безопасность на улице</h2>
+                </div>
+                <div class="p-4 sm:p-6 space-y-4 text-base text-stone-700 leading-relaxed">
+                    <div class="p-4 rounded-2xl bg-red-50 border-2 border-red-300 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wide text-red-900 flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600 shrink-0"></i>
+                            <span>Обязательно обходить стороной</span>
+                        </div>
+                        <p class="text-sm text-red-950 font-medium">
+                            <strong>Пожилая азиатская пара с коричневым лабрадором</strong> — всегда переходите на другую сторону улицы. Это единственная собака в районе, с которой у Такеши сильный конфликт.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="font-extrabold text-stone-900">Темп и запахи</div>
+                            <p class="text-sm mt-1">Любит долго всё нюхать, зависать над упавшими ветками и метить территорию (10 минут легко превращаются в 25–40). Не тащите его.</p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="font-extrabold text-stone-900">Особенности характера</div>
+                            <ul class="text-sm mt-1 space-y-1">
+                                <li>• Сам выбирает направление (сильно не заставлять, иногда мягко подтягивать).</li>
+                                <li>• Может встать и смотреть на вас, ожидая разрешения идти дальше.</li>
+                                <li>• В горку и по дороге домой плетётся сзади.</li>
+                                <li>• Может резко развернуться назад, если что-то унюхал.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="font-extrabold text-stone-900">Можно и нельзя</div>
+                            <ul class="text-sm mt-1 space-y-1">
+                                <li>• <strong>Можно:</strong> есть траву, тереться о деревья (но следите, чтобы не было смолы).</li>
+                                <li>• <strong>Нельзя:</strong> подбирать мусор и экскременты.</li>
+                                <li>• <strong>Дети:</strong> гладить можно, но сразу предупредите, что он может гавкнуть.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                            <div class="font-extrabold text-amber-950">Дороги, машины и другие собаки</div>
+                            <p class="text-sm text-amber-900 mt-1">
+                                Будьте аккуратны на переходах и у выездов машин — Такеши может внезапно замереть. С незнакомыми собаками при узком проходе лучше заранее перейти на другую сторону.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TAB 3: FOOD -->
+        <section id="section-food" class="hidden space-y-4">
+            <article class="bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden">
+                <div class="px-4 py-4 sm:px-6 bg-[#B45309] text-white flex items-center gap-3">
+                    <i data-lucide="utensils" class="w-6 h-6 shrink-0"></i>
+                    <h2 class="text-lg sm:text-xl font-extrabold">Питание, снеки и вода</h2>
+                </div>
+                <div class="p-4 sm:p-6 space-y-4 text-base text-stone-700 leading-relaxed">
+                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold uppercase">Снеки</span>
+                            <div class="font-extrabold text-stone-900">Белая закрывающаяся вазочка и мидии</div>
+                        </div>
+                        <p class="text-sm text-stone-700">
+                            Маленькие снеки, включая <strong>Dave's Raw Dog Food: Green Lipped Mussels</strong> (сушёные мидии). Давать утром, чтобы позвать гулять, после вычёсывания и <strong>раз в 2–3 часа буквально по чуть-чуть</strong>, когда Такеши сам подходит просить.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="rounded-xl overflow-hidden border border-amber-200 bg-white">
+                                <img src="images/пакетик Green Lipped Mussels.jpg" alt="Green Lipped Mussels" onerror="handlePhotoFallback(this, 'images/пакетик Green Lipped Mussels.jpg')" class="w-full aspect-[4/3] object-cover">
+                                <div class="hidden aspect-[4/3] flex-col items-center justify-center text-center p-2 text-stone-500">
+                                    <i data-lucide="camera" class="w-5 h-5 mb-1 opacity-60"></i>
+                                    <span class="text-xs font-bold">images/пакетик Green Lipped Mussels.jpg</span>
+                                </div>
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-amber-200 bg-white">
+                                <img src="images/белая вазочка со снеками.jpg" alt="Белая вазочка со снеками" onerror="handlePhotoFallback(this, 'images/белая вазочка со снеками.jpg')" class="w-full aspect-[4/3] object-cover">
+                                <div class="hidden aspect-[4/3] flex-col items-center justify-center text-center p-2 text-stone-500">
+                                    <i data-lucide="camera" class="w-5 h-5 mb-1 opacity-60"></i>
+                                    <span class="text-xs font-bold">images/белая вазочка со снеками.jpg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 space-y-2.5">
+                            <div class="text-xs font-extrabold uppercase text-violet-800">В морозилке</div>
+                            <div class="font-extrabold text-stone-900">Где брать основной корм</div>
+                            <div class="text-xs text-stone-600">Замороженные кубики хранятся в ящике морозилки — берите по 1 кубику на кормление.</div>
+                            <div class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+                                <img src="images/корм.jpg" alt="Корм в морозилке" onerror="handlePhotoFallback(this, 'images/корм.jpg')" class="w-full aspect-[4/3] object-cover">
+                                <div class="hidden aspect-[4/3] flex-col items-center justify-center text-stone-500">
+                                    <i data-lucide="camera" class="w-5 h-5 mb-1 opacity-60"></i>
+                                    <span class="text-[11px] font-bold">images/корм.jpg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 space-y-2.5">
+                            <div class="font-extrabold text-stone-900">Как выглядит готовая порция с морковкой (~50 г)</div>
+                            <p class="text-sm text-stone-700">Размороженный кубик мяса + натёртая морковь (на обычной тёрке).</p>
+                            <div class="rounded-xl overflow-hidden border border-stone-200 bg-white">
+                                <img src="images/portion of meat and carrot.jpg" alt="Готовая порция с морковкой" onerror="handlePhotoFallback(this, 'images/portion of meat and carrot.jpg')" class="w-full aspect-[4/3] object-cover">
+                                <div class="hidden aspect-[4/3] flex-col items-center justify-center text-stone-500">
+                                    <i data-lucide="camera" class="w-5 h-5 mb-1 opacity-60"></i>
+                                    <span class="text-[11px] font-bold">images/portion of meat and carrot.jpg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 space-y-2.5">
+                        <div class="font-extrabold text-stone-900">Белый пакет Hill's Dental Care t/d</div>
+                        <p class="text-sm text-stone-700">Можно давать <strong>4–6 кубиков в день</strong> для зубов — основных порций ему немного не хватает.</p>
+                        <div class="w-full max-w-md rounded-xl overflow-hidden border border-stone-200 bg-white">
+                            <img src="images/пакет Hill's Dental Care.jpg" alt="Hill's Prescription Diet Dental Care t/d" onerror="handlePhotoFallback(this, 'images/пакет Hill\'s Dental Care.jpg')" class="w-full aspect-[4/3] object-contain bg-white p-1">
+                            <div class="hidden aspect-[4/3] flex-col items-center justify-center text-stone-500">
+                                <i data-lucide="camera" class="w-5 h-5 mb-1 opacity-60"></i>
+                                <span class="text-[11px] font-bold">images/пакет Hill's Dental Care.jpg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 flex items-start gap-2.5">
+                        <i data-lucide="droplets" class="w-5 h-5 text-sky-600 shrink-0 mt-0.5"></i>
+                        <div class="text-sm text-sky-950">
+                            <strong>Вода:</strong> свежая вода должна быть постоянно (в силу возраста стал много пить). На дальние прогулки или поездки берите бутылку для воды из гаража.
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TAB 4: HOME -->
+        <section id="section-home" class="hidden space-y-4">
+            <article class="bg-white rounded-3xl border border-violet-200/90 shadow-sm overflow-hidden">
+                <div class="px-4 py-4 sm:px-6 bg-[#5B21B6] text-white flex items-center gap-3">
+                    <i data-lucide="home" class="w-6 h-6 shrink-0"></i>
+                    <h2 class="text-lg sm:text-xl font-extrabold">Дом, балкон, уход и быт</h2>
+                </div>
+                <div class="p-4 sm:p-6 space-y-4 text-base text-stone-700 leading-relaxed">
+                    <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                        <div class="font-extrabold text-stone-900">Балконная дверь</div>
+                        <p class="text-sm mt-1">
+                            Когда вы дома и ночью — держим чуть приоткрытой, чтобы Такеши мог сам выйти в сад в туалет или полежать. Если ночью выйдет и залает (крайне редко) — просто позовите обратно. Уходя на 1–2 часа — обязательно закрываем и защёлкиваем дверь (и все окна).
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="font-extrabold text-amber-950">Как Такеши справляется с жарой</div>
+                        <p class="text-sm text-amber-900 mt-1">
+                            В сильную дневную жару (даже когда дома жарко) он сам выходит в сад и ложится на камни — так он охлаждается и регулирует температуру.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-violet-50 border border-violet-200 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wide text-violet-900 flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-700 shrink-0"></i>
+                            <span>Магическое слово для вычёсывания</span>
+                        </div>
+                        <p class="text-sm text-stone-800">
+                            Вычёсывать 3–5 минут в день (осторожно, у него есть возрастные жировички — не нажимайте). Скажи <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-200 text-amber-950 font-extrabold">«Вкусные штучки»</span> — Такеши сразу подойдёт, спустится и начнёт взаимодействовать. После вычёсывания обязательно дай ему снек!
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                        <div class="font-extrabold text-stone-900">Уборка шерсти</div>
+                        <ul class="text-sm mt-1 space-y-1">
+                            <li>• <strong>Пылесос Shark:</strong> стоит в центре дома, удобен для гостиной.</li>
+                            <li>• <strong>Лёгкий пылесос:</strong> стоит в гараже (хуже берёт ковролин).</li>
+                            <li>• <strong>Щётка-рукавичка:</strong> лежит на белом шкафу возле горшка с орхидеей (водить справа налево, работает в обе стороны).</li>
+                        </ul>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="font-extrabold text-stone-900">HRV</div>
+                            <p class="mt-1 text-stone-600">Включается и выключается автоматически (может сам охлаждать или подогревать воздух).</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="font-extrabold text-stone-900">Ключи</div>
+                            <p class="mt-1 text-stone-600">Основной в гараже, запасной в секретном месте — покажу лично при встрече.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200">
+                            <div class="font-extrabold text-stone-900">Мусор</div>
+                            <p class="mt-1 text-stone-600">Красный бак (общий мусор) — по вторникам по необходимости (в праздники сдвиг на день).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 flex items-start gap-2.5">
+                        <i data-lucide="droplets" class="w-5 h-5 text-sky-600 shrink-0 mt-0.5"></i>
+                        <div class="text-sm text-sky-950">
+                            <div class="font-extrabold">Давление воды</div>
+                            <p class="mt-1 text-sky-900">Давление воды в доме изначально не очень высокое. Если принимать душ или смывать в туалете и одновременно пользоваться другим краном, напор будет слабее — это нормальная особенность дома.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex items-start gap-2.5">
+                            <i data-lucide="door-closed" class="w-5 h-5 text-violet-700 shrink-0 mt-0.5"></i>
+                            <div class="text-stone-700">
+                                <div class="font-extrabold text-stone-900">Вход через гараж</div>
+                                <p class="mt-1">Фронтальной дверью мы почти не пользуемся — она всегда закрыта и ключа от неё нет. Заходить нужно через <strong>гаражную дверь</strong> или <strong>заднюю дверь в гараже</strong>. Кнопка открывания гаража находится внутри, а в машине на всякий случай есть электронный ключ.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex items-start gap-2.5">
+                            <i data-lucide="cctv" class="w-5 h-5 text-stone-700 shrink-0 mt-0.5"></i>
+                            <div class="text-stone-700 w-full space-y-2.5">
+                                <div>
+                                    <div class="font-extrabold text-stone-900">Камера CCTV и свет ночью</div>
+                                    <p class="mt-1">На драйвэй и центральный вход направлена <strong>камера CCTV</strong>. Она реагирует на движение и животных — ночью, если кто-то проходит, пробегает или проезжает мимо, автоматически включается свет (как и возле гаражной двери). Не пугайтесь, это нормально.</p>
+                                </div>
+                                <div class="w-full max-w-[260px] rounded-xl overflow-hidden border border-stone-200 bg-white">
+                                    <img src="images/CCTV.jpg" alt="Камера CCTV" onerror="handlePhotoFallback(this, 'images/CCTV.jpg')" class="w-full aspect-square object-cover">
+                                    <div class="hidden aspect-square flex-col items-center justify-center text-center p-2 text-stone-500">
+                                        <i data-lucide="camera" class="w-5 h-5 mb-1 opacity-60"></i>
+                                        <span class="text-[11px] font-bold">images/CCTV.jpg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- TAB 5: EMERGENCY -->
+        <section id="section-emergency" class="hidden space-y-4">
+            <div class="p-4 sm:p-5 rounded-3xl bg-red-600 text-white shadow-sm space-y-1.5">
+                <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold uppercase tracking-wide">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                    <span>Важно: ветеринарная карточка</span>
+                </div>
+                <p class="text-sm sm:text-base text-red-50 leading-relaxed">
+                    Ветеринарная карточка Такеши лежит <strong>рядом с его снеками</strong>. В экстренном случае обязательно возьмите её с собой!
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <article class="bg-white rounded-3xl border-2 border-red-300 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold uppercase">24/7 · Круглосуточно</span>
+                        <span class="text-xs font-bold text-stone-500">~5,1 км от Greenlane</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-stone-900">Animal Emergency at VSA (Sylvia Park)</h3>
+                        <p class="text-sm text-stone-600 mt-0.5">1 Te Apunga Place, Mount Wellington, Auckland 1060</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="tel:+6498492121" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>09 849 2121</span>
+                        </a>
+                        <a href="tel:+6493205645" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-sm font-bold flex items-center justify-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>09 320 5645 (VSA)</span>
+                        </a>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=1+Te+Apunga+Place+Mount+Wellington+Auckland" target="_blank" rel="noopener" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Открыть в Google Maps</span>
+                    </a>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 text-xs font-extrabold">Ваша постоянная клиника</span>
+                        <span class="text-xs font-bold text-stone-500">Днём</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-stone-900">Normanby Road Vet Clinic</h3>
+                        <p class="text-sm text-stone-600 mt-0.5">49 Normanby Road, Mount Eden, Auckland 1024</p>
+                        <p class="text-xs text-stone-500 mt-1">Пн–Пт 8:00–18:00 · Сб 9:00–15:00 · Вс закрыто</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="tel:+6496388445" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>09 638 8445</span>
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=49+Normanby+Road+Mount+Eden+Auckland" target="_blank" rel="noopener" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Google Maps</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold">Ближайшая дневная</span>
+                        <span class="text-xs font-bold text-stone-500">~2,1 км</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-stone-900">Greenlane Veterinary Centre &amp; Cattery</h3>
+                        <p class="text-sm text-stone-600 mt-0.5">246 Great South Road, Greenlane, Auckland 1051</p>
+                        <p class="text-xs text-stone-500 mt-1">Пн–Пт 8:00–18:00 · Сб 8:30–16:00 · Вс закрыто</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="tel:+6495246415" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>09 524 6415</span>
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=246+Great+South+Road+Greenlane+Auckland" target="_blank" rel="noopener" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Google Maps</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-950 text-xs font-extrabold">Ночная / Выходные</span>
+                        <span class="text-xs font-bold text-stone-500">~11 км</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-stone-900">Western After Hours Emergency Vet Clinic</h3>
+                        <p class="text-sm text-stone-600 mt-0.5">2/348 Rosebank Road, Avondale, Auckland 1026</p>
+                        <p class="text-xs text-stone-500 mt-1">Пн–Пт 18:00–08:00 · Сб–Вс круглосуточно</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="tel:+6498207273" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>09 820 7273</span>
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=348+Rosebank+Road+Avondale+Auckland" target="_blank" rel="noopener" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Google Maps</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-3xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-950 text-xs font-extrabold">Ночная / Выходные</span>
+                        <span class="text-xs font-bold text-stone-500">~11,6 км</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-stone-900">Manukau After Hours Veterinary Clinic</h3>
+                        <p class="text-sm text-stone-600 mt-0.5">15 Jack Conway Avenue, Manukau City Centre, Auckland 2104</p>
+                        <p class="text-xs text-stone-500 mt-1">Пн–Пт 18:00–08:00 · Сб–Вс круглосуточно</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="tel:+6492778383" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>09 277 8383</span>
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=15+Jack+Conway+Avenue+Manukau+Auckland" target="_blank" rel="noopener" class="min-h-[44px] px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Google Maps</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Walk Map Fullscreen Modal -->
+    <div id="map-modal" style="z-index: 9999;" class="fixed inset-0 hidden bg-stone-950/90 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-[#FAF8F5] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-stone-700 overflow-hidden">
+            <div class="px-4 py-3 bg-white border-b border-stone-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 class="text-sm sm:text-base font-extrabold text-stone-900 truncate">Схема маршрута прогулки</h3>
+                    <p class="text-xs text-stone-500 truncate">Konini Rd → Paihia Rd → Ngatiawa St → петля (Rawhiti / Tawa / Horotutu)</p>
+                </div>
+                <button type="button" onclick="closeMapModal()" class="p-2 rounded-xl bg-stone-900 text-white hover:bg-stone-800 shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-auto p-3 sm:p-4 space-y-3">
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                    <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+                        <defs>
+                            <marker id="arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+                            </marker>
+                        </defs>
+                        <rect width="800" height="560" fill="#F5F3EE"/>
+                        <path d="M 0 0 L 145 0 L 0 215 Z" fill="#D1FAE5"/>
+                        <text x="20" y="65" font-size="11" font-weight="700" fill="#065F46" opacity="0.8">Park</text>
+                        <circle cx="535" cy="48" r="24" fill="#D1FAE5"/>
+                        <text x="535" y="51" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Te Kawa</text>
+                        <text x="535" y="62" font-size="9" font-weight="600" fill="#065F46" text-anchor="middle">Reserve</text>
+                        <g stroke="#DCE2E8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <line x1="150" y1="0" x2="0" y2="230"/>
+                            <line x1="0" y1="350" x2="380" y2="560"/>
+                            <line x1="30" y1="530" x2="275" y2="215"/>
+                            <line x1="40" y1="155" x2="310" y2="305"/>
+                            <line x1="15" y1="245" x2="365" y2="440"/>
+                            <line x1="90" y1="95" x2="275" y2="215"/>
+                            <line x1="250" y1="455" x2="520" y2="50"/>
+                            <path d="M 310 518 L 480 310 L 520 220 Q 560 205 660 295"/>
+                            <line x1="470" y1="560" x2="725" y2="215"/>
+                            <path d="M 625 130 L 635 160 L 725 215 L 700 250"/>
+                            <line x1="625" y1="130" x2="795" y2="100"/>
+                        </g>
+                        <g>
+                            <rect x="366" y="232" width="22" height="16" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+                            <rect x="348" y="266" width="22" height="16" rx="3" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+                            <line x1="275" y1="215" x2="480" y2="310" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                        <path d="M 625 130 L 635 160 L 722 214 Q 726 226 705 256 L 664 292 Q 565 210 520 220 L 480 310"
+                              fill="none" stroke="#D97706" stroke-width="5.5" stroke-dasharray="10 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 480 310 L 310 518 L 106 406 L 275 215 L 480 310"
+                              fill="none" stroke="#D97706" stroke-width="5.5" stroke-dasharray="10 7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="658" y1="174" x2="684" y2="190" stroke="#D97706" stroke-width="4" marker-end="url(#arrow-orange)"/>
+                        <line x1="406" y1="400" x2="386" y2="425" stroke="#D97706" stroke-width="4" marker-end="url(#arrow-orange)"/>
+                        <line x1="224" y1="471" x2="194" y2="454" stroke="#D97706" stroke-width="4" marker-end="url(#arrow-orange)"/>
+                        <line x1="178" y1="325" x2="198" y2="302" stroke="#D97706" stroke-width="4" marker-end="url(#arrow-orange)"/>
+                        <line x1="360" y1="254" x2="388" y2="267" stroke="#D97706" stroke-width="4" marker-end="url(#arrow-orange)"/>
+                        <circle cx="480" cy="310" r="6" fill="#FFFFFF" stroke="#D97706" stroke-width="3.5"/>
+                        <g transform="translate(625, 130)">
+                            <circle cx="0" cy="0" r="14" fill="#DC2626" fill-opacity="0.18"/>
+                            <circle cx="0" cy="0" r="9" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+                            <rect x="-54" y="-36" width="108" height="22" rx="11" fill="#1C1917"/>
+                            <text x="0" y="-21" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">СТАРТ / ДОМ</text>
+                        </g>
+                        <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" fill="#334155">
+                            <text x="668" y="160" font-size="12" transform="rotate(31 668 160)">Konini Rd</text>
+                            <text x="698" y="295" font-size="12" transform="rotate(-53 698 295)">Paihia Rd</text>
+                            <text x="585" y="275" font-size="12" transform="rotate(41 585 275)">Ngatiawa St</text>
+                            <text x="385" y="468" font-size="12" transform="rotate(-50 385 468)">Ngatiawa St</text>
+                            <text x="195" y="492" font-size="13" transform="rotate(29 195 492)">Rawhiti Rd</text>
+                            <text x="150" y="340" font-size="13" transform="rotate(-52 150 340)">Tawa Rd</text>
+                            <text x="348" y="228" font-size="12" fill="#92400E" transform="rotate(25 348 228)">Horotutu Rd</text>
+                            <text x="328" y="296" font-size="9.5" font-weight="800" fill="#B45309" transform="rotate(25 328 296)">(узкий проход между домами)</text>
+                            <text x="235" y="295" font-size="10" fill="#64748B" transform="rotate(29 235 295)">Kowhatu Rd</text>
+                            <text x="190" y="380" font-size="10" fill="#64748B" transform="rotate(29 190 380)">Tawhiri Rd</text>
+                            <text x="415" y="185" font-size="10" fill="#64748B" transform="rotate(-56 415 185)">Te Kawa Rd</text>
+                            <text x="620" y="96" font-size="10" fill="#64748B">Konini House</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-stone-200">
+                        <span class="w-3.5 h-3.5 rounded-full bg-red-600 shrink-0"></span>
+                        <span class="text-stone-700">Старт и финиш (Konini Rd)</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-stone-200">
+                        <span class="w-6 h-1 rounded shrink-0" style="border-top: 3px dashed #D97706;"></span>
+                        <span class="text-stone-700">Весь маршрут прогулки (~30–40 мин)</span>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&origin=Konini+House,+Konini+Rd,+Greenlane,+Auckland&destination=Konini+House,+Konini+Rd,+Greenlane,+Auckland&waypoints=Paihia+Rd+%26+Konini+Rd,+Greenlane,+Auckland|Ngatiawa+St+%26+Paihia+Rd,+Greenlane,+Auckland|Ngatiawa+St+%26+Rawhiti+Rd,+One+Tree+Hill,+Auckland|Tawa+Rd+%26+Rawhiti+Rd,+One+Tree+Hill,+Auckland|Horotutu+Rd+%26+Tawa+Rd,+One+Tree+Hill,+Auckland|Ngatiawa+St+%26+Horotutu+Rd,+One+Tree+Hill,+Auckland&travelmode=walking"
+                   target="_blank"
+                   rel="noopener"
+                   class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-colors">
+                    <i data-lucide="navigation" class="w-5 h-5"></i>
+                    <span>Открыть интерактивный маршрут в Google Maps</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isTimelineOpen = true;
+
+        function toggleTimeline() {
+            isTimelineOpen = !isTimelineOpen;
+            const panel = document.getElementById('timeline-panel');
+            const label = document.getElementById('timeline-toggle-label');
+            const chevron = document.getElementById('timeline-chevron');
+            if (!panel) return;
+            if (isTimelineOpen) {
+                panel.classList.remove('hidden');
+                if (label) label.textContent = 'Скрыть';
+                if (chevron) chevron.style.transform = 'rotate(180deg)';
+            } else {
+                panel.classList.add('hidden');
+                if (label) label.textContent = 'Показать';
+                if (chevron) chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function switchTab(tabName) {
+            const tabs = ['walks', 'how', 'food', 'home', 'emergency'];
+            tabs.forEach(t => {
+                const sec = document.getElementById('section-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (!sec || !btn) return;
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    if (t === 'emergency') {
+                        btn.className = 'min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-red-700 text-white ring-2 ring-red-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors';
+                    } else {
+                        btn.className = 'min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-700 text-white flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors';
+                    }
+                } else {
+                    sec.classList.add('hidden');
+                    if (t === 'emergency') {
+                        btn.className = 'min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 hover:bg-red-700 text-white flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors';
+                    } else {
+                        btn.className = 'min-h-[60px] px-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-700 hover:bg-stone-100 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors';
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openMapModal() {
+            const modal = document.getElementById('map-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeMapModal() {
+            const modal = document.getElementById('map-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            document.querySelectorAll('img').forEach(img => {
+                if (img.complete && img.naturalWidth === 0 && img.getAttribute('onerror')) {
+                    window.handlePhotoFallback(img);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
